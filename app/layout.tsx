@@ -19,7 +19,7 @@ const description = 'Interaktywna mapa wiedzy CEO: mission, brand, content, lead
 export async function generateMetadata(): Promise<Metadata> {
   const host = (await headers()).get('host') ?? '';
   const isLocal = /^localhost:\d+$/.test(host);
-  const isTrusted = isLocal || ['.sites.openai.com', '.openai.site', '.chatgpt-team.site'].some(suffix => host.endsWith(suffix));
+  const isTrusted = isLocal || ['.sites.openai.com', '.openai.site', '.chatgpt-team.site', '.chatgpt.site'].some(suffix => host.endsWith(suffix));
   const image = isTrusted ? `${isLocal ? 'http' : 'https'}://${host}/og.png` : undefined;
   return {
     title, description,
