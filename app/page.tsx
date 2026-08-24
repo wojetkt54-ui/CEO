@@ -1,6 +1,6 @@
 'use client';
 
-import { PointerEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { allNodes, categories, KnowledgeNode, nodeById, rootNode } from './data';
 import { Language, localizeNode, ui } from './i18n';
 
@@ -47,12 +47,17 @@ export default function Home() {
   const [searchOpen,setSearchOpen] = useState(false);
   const [detailsOpen,setDetailsOpen] = useState(true);
   const [zoom,setZoom] = useState(0.86);
-  const [pan,setPan] = useState({x:12,y:8});
-  const drag = useRef<{x:number;y:number;px:number;py:number}|null>(null);
+  const mapViewport = useRef<HTMLDivElement>(null);
   const selectedRaw = nodeById.get(selectedId)?.node ?? rootNode;
   const selected = localizeNode(selectedRaw,language);
   const activeCat = categories.find(c=>c.id===activeCategory) ?? null;
   const activeGrp = activeCat?.children?.find(g=>g.id===activeGroup) ?? null;
+  const categoryIndex = Math.max(0,categories.findIndex(c=>c.id===activeCategory));
+  const groupIndex = Math.max(0,activeCat?.children?.findIndex(g=>g.id===activeGroup) ?? 0);
+  const categoryTop = 28 + (focus ? 0 : categoryIndex * 82);
+  const groupTop = categoryTop;
+  const leafTop = groupTop + 34 + groupIndex * 66;
+  const canvasHeight = Math.max(1100,groupTop + (activeCat?.children?.length ?? 0) * 66 + 120,leafTop + (activeGrp?.children?.length ?? 0) * 70 + 120);
   const crumbs = pathTo(selectedId).filter((item,i,arr)=>i===0 || item.id!==arr[i-1].id);
   const u=ui[language];
 
@@ -76,18 +81,23 @@ export default function Home() {
   }
   function selectCategory(id:string) {
     if(activeCategory===id){setActiveCategory(null);setActiveGroup(null);setSelectedId('root');}
-    else {setActiveCategory(id);setActiveGroup(null);setSelectedId(id);}
+    else {
+      setActiveCategory(id);setActiveGroup(null);setSelectedId(id);
+      const index=Math.max(0,categories.findIndex(c=>c.id===id));
+      requestAnimationFrame(()=>requestAnimationFrame(()=>mapViewport.current?.scrollTo({left:Math.max(mapViewport.current.scrollLeft,420*zoom),top:Math.max(0,(28+index*82-110)*zoom),behavior:'smooth'})));
+    }
     setDetailsOpen(true);
   }
   function selectGroup(id:string) {
     if(activeGroup===id){setActiveGroup(null);setSelectedId(activeCategory ?? 'root');}
-    else {setActiveGroup(id);setSelectedId(id);}
+    else {
+      setActiveGroup(id);setSelectedId(id);
+      const index=Math.max(0,activeCat?.children?.findIndex(g=>g.id===id) ?? 0);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>mapViewport.current?.scrollTo({left:Math.max(mapViewport.current.scrollLeft,700*zoom),top:Math.max(0,(groupTop+index*66-110)*zoom),behavior:'smooth'})));
+    }
     setDetailsOpen(true);
   }
-  function startDrag(e:PointerEvent<HTMLDivElement>){if((e.target as HTMLElement).closest('button'))return;drag.current={x:e.clientX,y:e.clientY,px:pan.x,py:pan.y};e.currentTarget.setPointerCapture(e.pointerId)}
-  function moveDrag(e:PointerEvent<HTMLDivElement>){if(!drag.current)return;setPan({x:drag.current.px+e.clientX-drag.current.x,y:drag.current.py+e.clientY-drag.current.y})}
-  function stopDrag(){drag.current=null}
-  function resetView(){setZoom(.86);setPan({x:12,y:8})}
+  function resetView(){setZoom(.86);mapViewport.current?.scrollTo({left:0,top:0,behavior:'smooth'})}
   function goBack(){const p=pathTo(selectedId);const back=p[p.length-2] ?? rootNode;navigate(back.id)}
 
   return <main className="app-shell" data-theme={theme}>
@@ -111,8 +121,9 @@ export default function Home() {
         </div>
         {view==='map' ? <>
           <div className="map-toolbar"><button onClick={()=>setZoom(Math.max(.48,zoom-.1))}>−</button><b>{Math.round(zoom*100)}%</b><button onClick={()=>setZoom(Math.min(1.35,zoom+.1))}>＋</button><button onClick={resetView}>⌖ <span>{u.center}</span></button><button className={focus?'active':''} onClick={()=>setFocus(!focus)} disabled={!activeCategory}>◉ <span>{focus?u.fullMap:u.focus}</span></button></div>
-          <div className="map-viewport" onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={stopDrag} onPointerCancel={stopDrag}>
-            <div className="map-canvas" style={{transform:`translate(${pan.x}px,${pan.y}px) scale(${zoom})`}}>
+          <div className="map-viewport" ref={mapViewport}>
+            <div className="map-stage" style={{width:1510*zoom,height:canvasHeight*zoom}}>
+            <div className="map-canvas" style={{height:canvasHeight,transform:`scale(${zoom})`}}>
               <button className={`core-node ${selectedId==='root'?'selected':''}`} onClick={()=>navigate('root')}><span>🌍</span><strong>COMMUNICATION<br/>WITHOUT BORDERS</strong><small>{u.missionCopy}</small></button>
               <div className="root-trunk"/>
               <div className={`category-column ${focus?'focus-on':''}`}>
@@ -120,8 +131,9 @@ export default function Home() {
                   <span className="connector"/><button className={`map-node category-map-node ${activeCategory===cat.id?'active':''}`} style={{'--node-color':palette[i]} as React.CSSProperties} onClick={()=>selectCategory(cat.id)}><i>{cat.icon}</i><span><small>0{i+1}</small>{localizeNode(cat,language).title}</span><b>{activeCategory===cat.id?'−':'+'}</b></button>
                 </div>)}
               </div>
-              {activeCat && <div className="group-column"><p>{activeCat.icon} {localizeNode(activeCat,language).title.toUpperCase()}</p>{activeCat.children?.map((grp,i)=><div className="map-row" key={grp.id}><span className="connector"/><button className={`map-node group-map-node ${activeGroup===grp.id?'active':''}`} onClick={()=>selectGroup(grp.id)}><em>{String(i+1).padStart(2,'0')}</em><span>{localizeNode(grp,language).title}</span><b>{activeGroup===grp.id?'−':'+'}</b></button></div>)}</div>}
-              {activeGrp && <div className="leaf-column"><p>{localizeNode(activeGrp,language).title.toUpperCase()}</p>{activeGrp.children?.map(node=>{const ln=localizeNode(node,language);return <div className="map-row" key={node.id}><span className="connector"/><button className={`map-node leaf-map-node ${selectedId===node.id?'active':''}`} onClick={()=>navigate(node.id)}><i>{node.kind==='framework'?'◇':node.kind==='roadmap'?'↗':node.kind==='checklist'?'✓':node.kind==='org'?'♙':'•'}</i><span><small>{kindLabel(node.kind,language)} · {node.source}</small>{ln.title}</span><b>›</b></button></div>})}</div>}
+              {activeCat && <div className="group-column" style={{top:groupTop}}><p>{activeCat.icon} {localizeNode(activeCat,language).title.toUpperCase()}</p>{activeCat.children?.map((grp,i)=><div className="map-row" key={grp.id}><span className="connector"/><button className={`map-node group-map-node ${activeGroup===grp.id?'active':''}`} onClick={()=>selectGroup(grp.id)}><em>{String(i+1).padStart(2,'0')}</em><span>{localizeNode(grp,language).title}</span><b>{activeGroup===grp.id?'−':'+'}</b></button></div>)}</div>}
+              {activeGrp && <div className="leaf-column" style={{top:leafTop}}><p>{localizeNode(activeGrp,language).title.toUpperCase()}</p>{activeGrp.children?.map(node=>{const ln=localizeNode(node,language);return <div className="map-row" key={node.id}><span className="connector"/><button className={`map-node leaf-map-node ${selectedId===node.id?'active':''}`} onClick={()=>navigate(node.id)}><i>{node.kind==='framework'?'◇':node.kind==='roadmap'?'↗':node.kind==='checklist'?'✓':node.kind==='org'?'♙':'•'}</i><span><small>{kindLabel(node.kind,language)} · {node.source}</small>{ln.title}</span><b>›</b></button></div>})}</div>}
+            </div>
             </div>
           </div>
           <div className="mobile-browser"><div className="mobile-nav"><button onClick={goBack} disabled={selectedId==='root'}>← {u.back}</button><strong>{selected.title}</strong></div><div className="mobile-cards">{(selected.children ?? (pathTo(selectedId).at(-2)?.children ?? [])).map(child=>{const lc=localizeNode(child,language);return <button key={child.id} onClick={()=>navigate(child.id)}><i>{child.icon ?? (child.kind==='framework'?'◇':child.kind==='roadmap'?'↗':'•')}</i><span><b>{lc.title}</b><small>{lc.summary?.slice(0,96) ?? `${child.children?.length ?? 0} ${language==='pl'?'elementów':'items'}`}</small></span><em>›</em></button>})}</div>{!selected.children?.length&&<button className="mobile-details" onClick={()=>setDetailsOpen(true)}>{u.read}</button>}</div>
