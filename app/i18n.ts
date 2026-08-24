@@ -4,13 +4,13 @@ export type Language = 'pl' | 'en';
 
 export const ui = {
   pl: {
-    system:'SYSTEM WIEDZY CEO', search:'Szukaj', view:'WIDOK', map:'Mapa wiedzy', frameworks:'Frameworki', roadmaps:'Roadmapy', decisions:'Decyzje',
+    system:'SYSTEM WIEDZY CEO', search:'Szukaj', view:'WIDOK', map:'Mapa wiedzy', frameworks:'Schematy', roadmaps:'Plany rozwoju', decisions:'Decyzje',
     categories:'KATEGORIE', mission:'GŁÓWNA MISJA', missionCopy:'Pomagać ludziom naprawdę się ze sobą komunikować.', points:'106 punktów wiedzy',
     center:'Wycentruj', focus:'Skupienie', fullMap:'Pełna mapa', back:'Wstecz', read:'Czytaj szczegóły', open:'Otwórz',
-    systems:'SYSTEMY I PROPORCJE', time:'ROZWÓJ W CZASIE', questions:'PYTANIA DECYZYJNE', elements:'elementów z całej bazy wiedzy',
-    point:'PUNKT', idea:'ZASADA', framework:'FRAMEWORK', roadmap:'ROADMAP', checklist:'CHECKLISTA', org:'STRUKTURA',
+    systems:'SCHEMATY I PROPORCJE', time:'ROZWÓJ W CZASIE', questions:'PYTANIA DECYZYJNE', elements:'elementów z całej bazy wiedzy',
+    point:'PUNKT', idea:'ZASADA', framework:'SCHEMAT', roadmap:'PLAN ROZWOJU', checklist:'LISTA KONTROLNA', org:'STRUKTURA',
     ideaHead:'Idea', explanation:'Pełne wyjaśnienie', example:'Przykład', action:'Co konkretnie robię?', decision:'Decyzja / checklista', related:'Powiązane koncepcje', branch:'W tej gałęzi', focusBranch:'Skup się na tej gałęzi',
-    searchPlaceholder:'Szukaj: feedback, confidence, translation…', searchHint:'Przeszukaj 106 punktów, przykłady, frameworki i działania', results:'wyników', noResults:'Brak wyników. Spróbuj innego hasła.'
+    searchPlaceholder:'Szukaj: informacja zwrotna, pewność siebie, tłumaczenie…', searchHint:'Przeszukaj 106 punktów, przykłady, schematy i działania', results:'wyników', noResults:'Brak wyników. Spróbuj innego hasła.'
   },
   en: {
     system:'CEO KNOWLEDGE SYSTEM', search:'Search', view:'VIEW', map:'Knowledge map', frameworks:'Frameworks', roadmaps:'Roadmaps', decisions:'Decisions',
@@ -23,16 +23,36 @@ export const ui = {
   }
 } as const;
 
+const plTitles: Record<string,string> = {
+  root:'Komunikacja bez granic', mission:'Misja i dlaczego', brand:'Filozofia marki', content:'Treści', growth:'Rozwój publiczności', business:'Biznes i produkty', ceo:'Komunikacja CEO', networking:'Relacje i wpływ', leadership:'Przywództwo i zespół', confidence:'Pewność siebie i rozwój osobisty', company:'Budowanie firmy', technology:'Technologia i tłumaczenie', decisions:'Zasady podejmowania decyzji',
+  'mission-core':'Rdzeń misji','mission-roadmaps':'Droga do misji','brand-language':'Język marki','worldbuilding':'Budowanie świata marki','brand-trust':'Autentyczność i reputacja','content-strategy':'Strategia treści','content-formats':'Format i sposób przekazu','content-learning':'Pomiar i nauka','growth-stages':'Etapy wzrostu','product-ladder':'Drabina produktów','business-economics-group':'Ekonomia i bezpieczeństwo','ceo-speaking':'Mówienie jak CEO','ceo-honesty':'Szczerość i odpowiedzialność','networking-practice':'Budowanie relacji','conflict':'Konflikt i porozumienie','leadership-core':'Kultura','feedback':'Informacja zwrotna','ownership-development':'Odpowiedzialność i rozwój','team-operating-system':'System pracy zespołu','confidence-system':'System pewności siebie','company-structure':'Struktura firmy','company-operating':'System operacyjny firmy','translation-vision':'Tłumaczenie kontekstowe','decision-tools':'Filtry decyzji','ceo-philosophy-group':'Filozofia CEO',
+  'communication-without-borders':'Komunikacja bez granic','customer-first':'Klient przede wszystkim','core-belief':'Główne przekonanie','business-roadmap':'Plan rozwoju biznesu','final-company-identity':'Docelowa tożsamość firmy','map-architecture':'Architektura mapy','first-voice':'Nazwane koncepcje','redefine-terms':'Nowe definicje pojęć','worldbuilding-framework':'7 elementów świata marki','weaknesses':'Słabości','characters-setting':'Postacie i otoczenie','interests-values':'Zainteresowania i wartości','lore-legends':'Historie i legendy','common-enemies':'Wspólni przeciwnicy idei',
+  'partnerships-reputation':'Partnerstwa i reputacja','brand-deal-filter':'Filtr współpracy z marką','podcasts':'Podcasty','dont-chase-trends':'Nie goń za trendami','authenticity':'Autentyczność','have-you-done-it':'Czy naprawdę to zrobiłeś?','things-to-avoid':'Czego unikać',
+  'content-system':'System treści','content-mix':'Mieszanka treści','innovation-70-20-10':'Innowacja 70 / 20 / 10','long-form-authority':'Długi materiał budujący autorytet','english-content-format':'Format treści do nauki angielskiego','wrapping-paper':'Opakowanie treści','video-structure':'Struktura filmu','wechat-extraction':'Wyciąganie wiedzy do WeChat','first-three-videos':'Pierwsze 3 filmy','studio':'Studio','experimental-accounts':'Konta eksperymentalne','content-review':'Oglądaj własne filmy','data-system':'System danych','ninety-day-review':'Przegląd co 90 dni','free-value':'Darmowa wartość',
+  'zero-to-100k':'0 → 100 tys.','reputation-capital':'Kapitał reputacji','free-pdf-test':'Test darmowego poradnika','hundred-k-to-1m':'100 tys. → 1 mln','wide-niche':'Szeroka nisza','one-m-to-100m':'1 mln → 100 mln: firma medialna','ten-m-plus':'10 mln+ — marka większa niż założyciel',
+  'monetization-ladder':'Drabina monetyzacji','community':'Społeczność','mini-course':'Minikurs','app-mvp':'Minimalna wersja aplikacji','app-core-loop':'Główna pętla aplikacji','ai-human':'Sztuczna inteligencja + człowiek','business-economics':'Ekonomia biznesu','ads-balance':'Równowaga reklam','investing-security':'Inwestowanie i bezpieczeństwo osobiste','insurance':'Ubezpieczenia','product-philosophy':'Filozofia produktu',
+  'speak-like-ceo':'Mów jak CEO','say-less':'Mów mniej','ask-better-questions':'Zadawaj lepsze pytania','dont-overexplain':'Nie tłumacz nadmiernie','youre-wrong':'Nie mów „Nie masz racji”','admit-mistake':'Gdy to Ty się mylisz','honest-ceo':'Szczery CEO',
+  'networking-just-start':'Budowanie relacji — po prostu zacznij','influence-fundament':'Podstawa wpływu','specific-praise':'Konkretna pochwała','arguments':'Spory','yes-momentum':'Rozpęd zgody','let-them-talk':'Pozwól im mówić','understood-accepted':'Najpierw zrozumienie, potem akceptacja',
+  'leadership-principle':'Główna zasada przywództwa','people-first':'Ludzie przede wszystkim','credit':'Uznanie zasług','failure-culture':'Kultura uczenia się z porażek','courage-creativity':'Odwaga → kreatywność','be-their-shield':'Bądź tarczą zespołu','human-details':'Ludzkie gesty','lead-by-example':'Dawaj przykład',
+  'praise-publicly':'Chwal publicznie, poprawiaj prywatnie','feedback-style':'Sposób przekazywania informacji zwrotnej','feedback-70-30':'Informacja zwrotna 70 / 30','feedback-checkpoints':'Punkty kontroli informacji zwrotnej','data-not-punishment':'Dane ≠ kara','say-what-you-like':'Mów, co cenisz',
+  'ownership':'Odpowiedzialność za obszar','results-visibility':'Widoczność rezultatów','teach-decisions':'Ucz podejmowania decyzji','trust-training':'Gdy nie ufasz zespołowi','ask-them-first':'Najpierw zapytaj ich','learning-by-doing':'Nauka przez działanie','develop-people':'Rozwijaj ludzi','promotion-management':'Awans ≠ zarządzanie',
+  'innovation-day':'Dzień innowacji','manager-maker-days':'Dni zarządzania i dni tworzenia','one-on-ones':'Spotkania indywidualne','warning-lights':'Sygnały ostrzegawcze','burnout':'Wypalenie','rest':'Odpoczynek','mission-freedom':'Misja + swoboda','creative-constraints':'Twórcze ograniczenia',
+  'confidence-output':'Pewność siebie','small-exposure':'Stopniowa ekspozycja','tolerate-emotion':'Działaj mimo emocji',
+  'content-team':'Zespół treści','ceo-role-scale':'Rola CEO przy dużej skali','channel-managers':'Opiekunowie kanałów','freelancer-to-team':'Od freelancera do zespołu','test-before-hiring':'Test przed zatrudnieniem','project-manager':'Kierownik projektu','weekly-review':'Przegląd tygodniowy','ceo-evolution':'Ewolucja roli CEO','ceo-time-filter':'Filtr czasu CEO',
+  'long-term-technology-roadmap':'Długoterminowy plan technologiczny','glasses':'Okulary tłumaczące','privacy':'Prywatność','expansion':'Rozszerzenie zastosowań','decision-filter':'Filtr decyzji','thirty-year-filter':'Filtr 30 lat','ceo-philosophy':'Filozofia CEO w jednym systemie'
+};
+
 const titles: Record<string,string> = {
+  root:'Communication Without Borders',
   mission:'Mission & Why', brand:'Brand Philosophy', content:'Content', growth:'Audience Growth', business:'Business & Products', ceo:'CEO Communication', networking:'Networking & Influence', leadership:'Leadership & Team', confidence:'Confidence & Personal Development', company:'Company Building', technology:'Technology & Translation', decisions:'Decision Principles',
   'mission-core':'Mission Core','mission-roadmaps':'Road to the Mission','brand-language':'Brand Language','worldbuilding':'World Building','brand-trust':'Authenticity & Reputation',
   'content-strategy':'Content Strategy','content-formats':'Formats & Delivery','content-learning':'Measurement & Learning','growth-stages':'Growth Stages','product-ladder':'Product Ladder','business-economics-group':'Economics & Security',
   'ceo-speaking':'Speaking Like a CEO','ceo-honesty':'Honesty & Accountability','networking-practice':'Networking','conflict':'Conflict & Understanding','leadership-core':'Culture','feedback':'Feedback',
   'ownership-development':'Ownership & Development','team-operating-system':'Team Operating System','confidence-system':'Confidence System','company-structure':'Company Structure','company-operating':'Company Operating System',
   'translation-vision':'Contextual Translation','decision-tools':'Decision Filters','ceo-philosophy-group':'CEO Philosophy',
-  'customer-first':'Customer First','core-belief':'Core Belief','business-roadmap':'Business Roadmap','map-architecture':'Map Architecture','redefine-terms':'Redefine Terms',
+  'communication-without-borders':'Communication Without Borders','customer-first':'Customer First','core-belief':'Core Belief','business-roadmap':'Business Roadmap','final-company-identity':'Final Company Identity','map-architecture':'Map Architecture','first-voice':'Named Concepts','redefine-terms':'Redefine Terms',
   'worldbuilding-framework':'The 7 Elements of Brand World Building','weaknesses':'Weaknesses','characters-setting':'Characters & Setting','interests-values':'Interests & Values','lore-legends':'Lore & Legends','common-enemies':'Common Enemies',
-  'partnerships-reputation':'Partnerships & Reputation','brand-deal-filter':'Brand Deal Filter','podcasts':'Podcasts','dont-chase-trends':'Don’t Chase Trend Topics','things-to-avoid':'Things to Avoid',
+  'partnerships-reputation':'Partnerships & Reputation','brand-deal-filter':'Brand Deal Filter','podcasts':'Podcasts','dont-chase-trends':'Don’t Chase Trend Topics','authenticity':'Authenticity','have-you-done-it':'Have You Done It?','things-to-avoid':'Things to Avoid',
   'content-system':'Content System','content-mix':'Content Mix','innovation-70-20-10':'70 / 20 / 10 Innovation','long-form-authority':'Long-form Authority Content','english-content-format':'English Content Format',
   'wrapping-paper':'Wrapping Paper','video-structure':'Video Structure','wechat-extraction':'WeChat Extraction','first-three-videos':'The First 3 Videos','studio':'Studio','experimental-accounts':'Experimental Accounts',
   'content-review':'Watch Your Videos','data-system':'Data System','ninety-day-review':'90-Day Review','free-value':'Free Value','zero-to-100k':'0 → 100K','reputation-capital':'Reputation Capital',
@@ -193,12 +213,117 @@ const principles: Record<string,string> = {
   'video-structure':'Value fast — state the core idea early, then explain it.'
 };
 
+const plPrinciples: Record<string,string> = {
+  root:'Komunikacja > perfekcja',
+  'communication-without-borders':'Komunikacja > perfekcja',
+  'customer-first':'Klienci > obserwujący',
+  'core-belief':'Mów → informacja zwrotna → popraw → mów ponownie',
+  'final-company-identity':'Jeden problem: bariery między ludźmi',
+  'common-enemies':'Atakuj argument, nigdy człowieka',
+  'brand-deal-filter':'Jeśli nie — nie bierz pieniędzy',
+  'dont-chase-trends':'Trend ≠ strategia',
+  'things-to-avoid':'Zaufanie jest cenniejsze niż jednorazowy sponsor',
+  'content-system':'Jedna platforma naraz',
+  'video-structure':'Wartość szybko — najpierw główna idea, potem wyjaśnienie',
+  'data-system':'Przekaz > kamera',
+  'free-value':'Najpierw użyteczność, potem charyzma',
+  'mini-course':'Jeden produkt, jeden bolesny problem',
+  'insurance':'Chroń się przed zdarzeniami, które mogą zniszczyć Cię finansowo',
+  'product-philosophy':'Problem > rozwiązanie',
+  'speak-like-ceo':'Dowody przed decyzjami napędzanymi emocjami',
+  'honest-ceo':'Szczerość tworzy jasny sygnał, wymówki tworzą szum',
+  'networking-just-start':'Najpierw ciekawość, potem imponowanie',
+  'let-them-talk':'Słuchanie to zbieranie danych',
+  'leadership-principle':'Przywództwo to nie kontrola',
+  ownership:'To należy do Ciebie',
+  'trust-training':'Najpierw lepiej szkol, dopiero potem zwiększaj kontrolę',
+  'confidence-output':'Pewność siebie jest wynikiem, nie warunkiem',
+  'tolerate-emotion':'Poczuj to — i działaj mimo wszystko',
+  privacy:'Użytkownik kontroluje swoje dane komunikacyjne'
+};
+
+const plStepTranslations: Record<string,string> = {
+  Speak:'Mów', Feedback:'Informacja zwrotna', Improve:'Popraw', 'Speak again':'Mów ponownie',
+  Teacher:'Nauczyciel', Creator:'Twórca', 'Trusted Educator':'Zaufany edukator', Community:'Społeczność', Course:'Kurs', App:'Aplikacja', Founder:'Założyciel', 'Communication Company':'Firma komunikacyjna',
+  'English teacher':'Nauczyciel angielskiego', 'English creator':'Twórca angielskiego', 'Education company':'Firma edukacyjna', 'Language technology company':'Firma technologii językowej',
+  Mission:'Misja', Principles:'Zasady', Strategy:'Strategia', Systems:'Systemy', Actions:'Działania', Measurement:'Pomiar', Learning:'Nauka', Scale:'Skala',
+  'Named concepts':'Nazwane koncepcje', 'Redefined terms':'Nowe definicje', Weaknesses:'Słabości', 'Characters & Setting':'Postacie i otoczenie', 'Interests & Values':'Zainteresowania i wartości', 'Lore & Legends':'Historie i legendy', 'Common Enemies':'Wspólni przeciwnicy idei',
+  Word:'Słowo', Collocation:'Połączenie słów', Situation:'Sytuacja', Challenge:'Wyzwanie', 'Real English':'Naturalny angielski', Apply:'Zastosuj',
+  Intro:'Wstęp', Content:'Treść', 'Story / Example':'Historia / przykład', Tactic:'Taktyka', Application:'Zastosowanie',
+  Introduction:'Wprowadzenie', Positioning:'Pozycjonowanie', Experimental:'Eksperyment', Continue:'Kontynuuj', Stop:'Zatrzymaj', Experiment:'Eksperyment',
+  Niche:'Nisza', 'Useful content':'Użyteczne treści', Trust:'Zaufanie', Consistency:'Regularność', 'Small team':'Mały zespół', 'Wide niche':'Szeroka nisza', Authority:'Autorytet',
+  Ideas:'Pomysły', 'Pre-production':'Przygotowanie', Production:'Produkcja', 'Post-production':'Postprodukcja', Distribution:'Dystrybucja', Data:'Dane', Improvement:'Ulepszanie',
+  'Free content':'Darmowe treści', 'Free resource':'Darmowy materiał', 'Mini-course':'Minikurs', 'Premium products':'Produkty premium', 'Technology ecosystem':'Ekosystem technologiczny',
+  Problem:'Problem', Evidence:'Dowody', Solution:'Rozwiązanie', MVP:'Minimalna wersja produktu', Hear:'Usłysz', Understand:'Zrozum', Respond:'Odpowiedz',
+  Decision:'Decyzja', Reason:'Powód', Safety:'Bezpieczeństwo', Courage:'Odwaga', Creativity:'Kreatywność',
+  'Idea / Script':'Pomysł / scenariusz', 'Rough cut':'Wstępny montaż', Final:'Wersja końcowa', Create:'Stwórz', Analyze:'Przeanalizuj', Repeat:'Powtórz',
+  'Specialist → Senior → Expert':'Specjalista → starszy specjalista → ekspert', 'Specialist → Manager → Director':'Specjalista → kierownik → dyrektor',
+  Present:'Zaprezentuj', Brainstorm:'Burza mózgów', Vote:'Głosowanie', Test:'Test', What:'Co', Why:'Dlaczego', Constraints:'Ograniczenia', 'Team decides How':'Zespół wybiera sposób',
+  Plan:'Plan', Action:'Działanie', Proof:'Dowód', Confidence:'Pewność siebie',
+  'Content Manager':'Kierownik treści', 'Script / Research':'Scenariusz / badania', Camera:'Kamera', Editors:'Montażyści', 'Graphic Design':'Projektowanie graficzne', 'Channel Managers':'Opiekunowie kanałów', 'Project Manager':'Kierownik projektu',
+  'Team prepares':'Zespół przygotowuje', 'CEO reviews essentials':'CEO sprawdza najważniejsze elementy', 'CEO records':'CEO nagrywa', 'Team finishes':'Zespół kończy', 'Manager approves':'Kierownik zatwierdza',
+  'I do everything':'Robię wszystko', 'I do + freelancers':'Robię + freelancerzy', Managers:'Kierownicy', 'Leaders manage systems':'Liderzy zarządzają systemami', 'Mission, strategy, capital, people, culture, big decisions':'Misja, strategia, kapitał, ludzie, kultura i duże decyzje',
+  'Must CEO do it?':'Czy CEO musi to zrobić?', Delegate:'Deleguj', Automate:'Automatyzuj', Delete:'Usuń',
+  'English education':'Nauczanie angielskiego', 'Personal brand':'Marka osobista', 'Learning community':'Społeczność uczących się', 'Language app':'Aplikacja językowa', 'Communication AI':'Sztuczna inteligencja komunikacyjna', 'Contextual translation engine':'Silnik tłumaczenia kontekstowego', 'Phones / Earbuds / Cars':'Telefony / słuchawki / samochody', 'Translation glasses':'Okulary tłumaczące', 'CWB ecosystem':'Ekosystem Komunikacji bez granic',
+  Speech:'Mowa', 'Context recognition':'Rozpoznanie kontekstu', Meaning:'Znaczenie', Translation:'Tłumaczenie', Delivery:'Przekazanie',
+  Customer:'Klient', Communication:'Komunikacja', Usefulness:'Użyteczność', Questions:'Pytania', People:'Ludzie', Ownership:'Odpowiedzialność', Experimentation:'Eksperymentowanie', 'Long-term reputation':'Długoterminowa reputacja'
+};
+
+const polishPhrases: Array<[RegExp,string]> = [
+  [/I don’t speak your language, but I still want to understand you/gi,'Nie mówię w Twoim języku, ale nadal chcę Cię zrozumieć'],
+  [/The data shows…/gi,'Dane pokazują…'], [/This is the direction we’re taking/gi,'To jest kierunek, który wybieramy'],
+  [/Everything is perfect/gi,'Wszystko jest idealnie'], [/What you do, your team multiplies/gi,'To, co robisz, Twój zespół powiela'],
+  [/Mission before ego/gi,'Misja przed ego'], [/Customers before followers/gi,'Klienci przed obserwującymi'], [/Communication before perfection/gi,'Komunikacja przed perfekcją'],
+  [/Usefulness before charisma/gi,'Użyteczność przed charyzmą'], [/Trust before quick money/gi,'Zaufanie przed szybkim zyskiem'], [/Evidence before emotion-driven decisions/gi,'Dowody przed decyzjami napędzanymi emocjami'],
+  [/Questions before assumptions/gi,'Pytania przed założeniami'], [/People before rigid structures/gi,'Ludzie przed sztywnymi strukturami'], [/Ownership before micromanagement/gi,'Odpowiedzialność przed nadmierną kontrolą'],
+  [/Learning before punishment/gi,'Nauka przed karą'], [/Data before guessing/gi,'Dane przed zgadywaniem'], [/Experimentation without abandoning the core/gi,'Eksperymentowanie bez porzucania rdzenia'], [/Long-term reputation before short-term attention/gi,'Długoterminowa reputacja przed krótkotrwałą uwagą'],
+  [/English as a Lingua Franca/gi,'angielski jako wspólny język'], [/Start Speaking English from Day One/gi,'Zacznij mówić po angielsku od pierwszego dnia'], [/30 expressions for your first English conversation/gi,'30 zwrotów do Twojej pierwszej rozmowy po angielsku'],
+  [/AI contextual translation/gi,'tłumaczenie kontekstowe oparte na sztucznej inteligencji'], [/Contextual Translation/gi,'tłumaczenie kontekstowe'],
+  [/First Voice/gi,'Pierwszy głos'], [/Natural English/gi,'Naturalny angielski'], [/Real English/gi,'Naturalny angielski'], [/Real-life English/gi,'Angielski z życia'], [/Common Mistake/gi,'Częsty błąd'], [/Role-play/gi,'Odgrywanie ról'], [/Level Up/gi,'Wyższy poziom'], [/Repeat & Apply/gi,'Powtórz i zastosuj'],
+  [/accuracy over time/gi,'dokładność rosnąca z czasem'], [/what I like creating/gi,'to, co lubię tworzyć'], [/what audience likes consuming/gi,'to, co odbiorcy lubią oglądać'],
+  [/Psychology of Language Learning/gi,'Psychologia nauki języka'], [/Intercultural Communication/gi,'Komunikacja międzykulturowa'], [/Interpersonal Communication/gi,'Komunikacja międzyludzka'], [/Learning Tools/gi,'Narzędzia do nauki'],
+  [/fear of mistakes/gi,'strach przed błędami'], [/speaking barrier/gi,'bariera mówienia'], [/misunderstandings/gi,'nieporozumienia'], [/pragmatics/gi,'pragmatyka języka'], [/listening/gi,'słuchanie'], [/responding/gi,'odpowiadanie'], [/conversation/gi,'rozmowa'],
+  [/customer pains/gi,'problemy klientów'], [/ideal customers/gi,'idealnym klientom'], [/customer comments/gi,'komentarze klientów'], [/customer research/gi,'badania klientów'], [/repeat audience/gi,'powracający odbiorcy'],
+  [/watch time/gi,'czas oglądania'], [/product adoption/gi,'korzystanie z produktu'], [/brand value/gi,'wartość marki'], [/human review/gi,'weryfikacja człowieka'], [/early adopters/gi,'pierwsi użytkownicy'],
+  [/local\s*\/\s*on-device processing/gi,'przetwarzanie lokalne / na urządzeniu'], [/opportunity cost/gi,'koszt utraconych możliwości'], [/one-off sponsor/gi,'jednorazowy sponsor'],
+  [/rough cut/gi,'wstępny montaż'], [/manager days/gi,'dni zarządzania'], [/maker days/gi,'dni tworzenia'], [/manager time/gi,'czas zarządzania'], [/maker time/gi,'czas tworzenia'], [/deep work/gi,'praca w skupieniu'],
+  [/channel managers/gi,'opiekunowie kanałów'], [/project manager/gi,'kierownik projektu'], [/content manager/gi,'kierownik treści'],
+  [/free content/gi,'darmowe treści'], [/deep content/gi,'treści pogłębione'], [/wide niche/gi,'szeroka nisza'], [/core customer problems/gi,'główne problemy klientów'], [/primary content/gi,'treści główne'], [/secondary/gi,'treści dodatkowe'], [/primary/gi,'główne'],
+  [/mini-course/gi,'minikurs'], [/storytelling/gi,'opowiadanie historii'], [/editing/gi,'montaż'], [/thumbnail/gi,'miniatura'], [/micromanagement/gi,'nadmierna kontrola'], [/micromanage/gi,'nadmiernie kontrolować'],
+  [/followers/gi,'obserwujący'], [/customers/gi,'klienci'], [/customer/gi,'klient'], [/feedback/gi,'informacja zwrotna'], [/content/gi,'treści'], [/trust/gi,'zaufanie'], [/delivery/gi,'sposób przekazu'],
+  [/leadership/gi,'przywództwo'], [/framework/gi,'schemat'], [/roadmap/gi,'plan rozwoju'], [/retention/gi,'utrzymanie uwagi'], [/views/gi,'wyświetlenia'], [/saves/gi,'zapisy'], [/shares/gi,'udostępnienia'],
+  [/conversion/gi,'konwersja'], [/quality/gi,'jakość'], [/message/gi,'przekaz'], [/hashtags/gi,'hasztagi'], [/hook/gi,'otwarcie'],
+  [/community/gi,'społeczność'], [/research/gi,'badania'], [/brand/gi,'marka'], [/revenue/gi,'przychód'], [/income/gi,'dochód'], [/experience/gi,'doświadczenie'], [/collaboration/gi,'współpraca'],
+  [/cash reserve/gi,'rezerwa gotówkowa'], [/pipeline/gi,'proces produkcyjny'], [/workload/gi,'obciążenie pracą'], [/dependencies/gi,'zależności'], [/deadline/gi,'termin'],
+  [/confidence/gi,'pewność siebie'], [/independence/gi,'samodzielność'], [/thinking/gi,'samodzielne myślenie'], [/ownership/gi,'odpowiedzialność'], [/creativity/gi,'kreatywność'], [/expertise/gi,'wiedza specjalistyczna'],
+  [/meetings/gi,'spotkania'], [/meeting/gi,'spotkanie'], [/managers/gi,'kierownicy'], [/manager/gi,'kierownik'], [/team/gi,'zespół'], [/authority/gi,'autorytet'], [/consistency/gi,'regularność'], [/usefulness/gi,'użyteczność'],
+  [/vanity metrics/gi,'puste wskaźniki popularności'], [/red flag/gi,'sygnał ostrzegawczy'], [/conviction/gi,'przekonaniem'], [/distribution/gi,'dystrybucja'], [/accuracy/gi,'dokładność'],
+  [/stress/gi,'akcent'], [/rhythm/gi,'rytm'], [/linking/gi,'łączenie dźwięków'], [/reductions/gi,'redukcje'], [/intonation/gi,'intonacja'],
+  [/tourism/gi,'turystyce'], [/hospitality/gi,'hotelarstwie'], [/education/gi,'edukacji'], [/business communication/gi,'komunikacji biznesowej'], [/mobile/gi,'telefonach'], [/cars/gi,'samochodach'], [/earbuds/gi,'słuchawkach'], [/glasses/gi,'okularach'],
+  [/privacy/gi,'prywatność'], [/data/gi,'dane'], [/core\b/gi,'rdzeń'], [/personal\b/gi,'osobiste'], [/app\b/gi,'aplikacja'], [/like\b/gi,'polubienie']
+];
+
+function polonizeText(text?: string): string | undefined {
+  if(!text) return text;
+  return polishPhrases.reduce((value,[pattern,replacement]) => value.replace(pattern,replacement),text);
+}
+
 const stepTranslations: Record<string,string> = {
   'Sprawdzone':'Proven','Jedna zmiana':'One change','Eksperyment':'Experiment','Teraz':'Now','Przyszłość':'Future','główna ścieżka problemów':'core customer problems','problemy dodatkowe':'adjacent problems','vlogi i świat marki':'vlogs and the brand world','to, co już działa':'what already works','hook, lokalizacja, długość, storytelling lub editing':'hook, setting, length, storytelling or editing','nowe formaty, serie, technologie i style':'new formats, series, technology and styles','feedback przydatny w bieżącym projekcie':'feedback useful now','rozwój następnych projektów':'growth for future projects','60 sekund':'60 seconds','5 minut':'5 minutes','Część meetingu':'Part of a meeting','Cały meeting':'A full meeting','Prezentacja':'Presentation','Większa publiczność':'Larger audience','Scena':'Stage','lub':'or'
 };
 
 export function localizeNode(node: KnowledgeNode, language: Language): KnowledgeNode {
-  if(language === 'pl') return node;
+  if(language === 'pl') return {
+    ...node,
+    title: plTitles[node.id] ?? polonizeText(node.title) ?? node.title,
+    summary: polonizeText(node.summary),
+    principle: plPrinciples[node.id] ?? polonizeText(node.principle),
+    bullets: node.bullets?.map(item => polonizeText(item) ?? item),
+    example: polonizeText(node.example),
+    action: node.action?.map(item => polonizeText(item) ?? item),
+    steps: node.steps?.map(step => plStepTranslations[step] ?? polonizeText(step) ?? step),
+    ratios: node.ratios?.map(r => ({...r,label:plStepTranslations[r.label] ?? polonizeText(r.label) ?? r.label,note:plStepTranslations[r.note] ?? polonizeText(r.note) ?? r.note})),
+  };
   return {
     ...node,
     title: titles[node.id] ?? node.title,

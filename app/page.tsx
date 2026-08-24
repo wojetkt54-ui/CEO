@@ -7,7 +7,7 @@ import { Language, localizeNode, ui } from './i18n';
 type View = 'map' | 'framework' | 'roadmap' | 'checklist';
 const palette = ['#f07b68','#d9a441','#49ad87','#62a6d8','#927bd2','#df82a9','#42aeb2','#ec9155','#7893d7','#a47a60','#4597a3','#b36f95'];
 
-const textOf = (node: KnowledgeNode) => [node.title,node.summary,node.principle,node.example,...(node.bullets ?? []),...(node.action ?? []),...(node.steps ?? [])].join(' ').toLocaleLowerCase('pl');
+const textOf = (node: KnowledgeNode, language: Language) => [node.title,node.summary,node.principle,node.example,...(node.bullets ?? []),...(node.action ?? []),...(node.steps ?? [])].join(' ').toLocaleLowerCase(language);
 
 function pathTo(id: string) {
   const entry = nodeById.get(id);
@@ -65,9 +65,9 @@ export default function Home() {
   useEffect(()=>{window.localStorage.setItem('cwb-language',language);document.documentElement.lang=language},[language]);
 
   const results = useMemo(()=>{
-    const q=query.trim().toLocaleLowerCase('pl');
+    const q=query.trim().toLocaleLowerCase(language);
     if(!q) return [];
-    return allNodes.filter(({node})=>node.children?.length || node.id==='root' ? false : textOf(localizeNode(node,language)).includes(q)).slice(0,20);
+    return allNodes.filter(({node})=>node.children?.length || node.id==='root' ? false : textOf(localizeNode(node,language),language).includes(q)).slice(0,20);
   },[query,language]);
   const collection = useMemo(()=>allNodes.map(x=>x.node).filter(node=>node.kind===view),[view]);
 
@@ -103,7 +103,7 @@ export default function Home() {
   return <main className="app-shell" data-theme={theme}>
     <header className="topbar">
       <button className="brand-mark" onClick={()=>navigate('root')} aria-label={language==='pl'?'Wróć do centrum':'Return to the center'}>CWB</button>
-      <div className="brand-copy"><p className="eyebrow">{u.system}</p><h1>Communication Without Borders</h1></div>
+      <div className="brand-copy"><p className="eyebrow">{u.system}</p><h1>{language==='pl'?'Komunikacja bez granic':'Communication Without Borders'}</h1></div>
       <div className="top-actions"><button onClick={()=>setSearchOpen(true)} aria-label={u.search}>⌕ <span>{u.search}</span><kbd>⌘ K</kbd></button><div className="language-toggle" aria-label="Language"><button className={language==='pl'?'active':''} onClick={()=>setLanguage('pl')}>PL</button><button className={language==='en'?'active':''} onClick={()=>setLanguage('en')}>EN</button></div><button onClick={()=>setTheme(theme==='light'?'dark':'light')} aria-label={language==='pl'?'Zmień motyw':'Change theme'}>{theme==='light'?'☾':'☀'}</button></div>
     </header>
     <section className={`workspace ${detailsOpen?'with-details':''}`}>
@@ -124,7 +124,7 @@ export default function Home() {
           <div className="map-viewport" ref={mapViewport}>
             <div className="map-stage" style={{width:1510*zoom,height:canvasHeight*zoom}}>
             <div className="map-canvas" style={{height:canvasHeight,transform:`scale(${zoom})`}}>
-              <button className={`core-node ${selectedId==='root'?'selected':''}`} onClick={()=>navigate('root')}><span>🌍</span><strong>COMMUNICATION<br/>WITHOUT BORDERS</strong><small>{u.missionCopy}</small></button>
+              <button className={`core-node ${selectedId==='root'?'selected':''}`} onClick={()=>navigate('root')}><span>🌍</span><strong>{language==='pl'?<>KOMUNIKACJA<br/>BEZ GRANIC</>:<>COMMUNICATION<br/>WITHOUT BORDERS</>}</strong><small>{u.missionCopy}</small></button>
               <div className="root-trunk"/>
               <div className={`category-column ${focus?'focus-on':''}`}>
                 {categories.map((cat,i)=> <div className={`map-row category-row ${focus&&activeCategory!==cat.id?'hidden-branch':''}`} key={cat.id}>
