@@ -102,7 +102,7 @@ export default function Home() {
 
   return <main className="app-shell" data-theme={theme}>
     <header className="topbar">
-      <button className="brand-mark" onClick={()=>navigate('root')} aria-label={language==='pl'?'Wróć do centrum':'Return to the center'}>CWB</button>
+      <button className="brand-mark" onClick={()=>navigate('root')} aria-label={language==='pl'?'Wróć do centrum':'Return to the center'}><span className="brand-symbol" aria-hidden="true"><i/><i/></span></button>
       <div className="brand-copy"><p className="eyebrow">{u.system}</p><h1>{language==='pl'?'Komunikacja bez granic':'Communication Without Borders'}</h1></div>
       <div className="top-actions"><button onClick={()=>setSearchOpen(true)} aria-label={u.search}>⌕ <span>{u.search}</span><kbd>⌘ K</kbd></button><div className="language-toggle" aria-label="Language"><button className={language==='pl'?'active':''} onClick={()=>setLanguage('pl')}>PL</button><button className={language==='en'?'active':''} onClick={()=>setLanguage('en')}>EN</button></div><button onClick={()=>setTheme(theme==='light'?'dark':'light')} aria-label={language==='pl'?'Zmień motyw':'Change theme'}>{theme==='light'?'☾':'☀'}</button></div>
     </header>
