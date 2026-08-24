@@ -33,3 +33,11 @@ body{margin:0;background:var(--bg)}
 .map-viewport::-webkit-scrollbar-thumb{background:linear-gradient(135deg,#8dcab5,#91a9de);border:3px solid color-mix(in srgb,var(--surface) 88%,transparent);border-radius:999px}
 .map-viewport::-webkit-scrollbar-thumb:hover{background:linear-gradient(135deg,#69b298,#718fd1)}
 .map-viewport{scrollbar-width:auto;scrollbar-color:#8dcab5 color-mix(in srgb,var(--surface) 88%,transparent)}
+
+/* Symmetric navigation controls in the note panel. */
+.detail-panel{padding-top:62px}
+.panel-back{position:absolute;left:18px;top:15px;width:34px;height:34px;border:1px solid color-mix(in srgb,#72b79e 28%,var(--line));border-radius:12px;background:linear-gradient(135deg,color-mix(in srgb,#8bcbb5 20%,var(--panel)),color-mix(in srgb,#aebee9 13%,var(--panel)));color:var(--green);font-size:17px;font-weight:800;display:grid;place-items:center;cursor:pointer;box-shadow:0 5px 14px #22483c12;transition:.18s ease}
+.panel-back:hover:not(:disabled){transform:translateX(-2px);box-shadow:0 7px 18px #22483c1d}
+.panel-back:disabled{opacity:.28;cursor:default}
+.panel-close{right:18px;top:15px;width:34px;height:34px;border-radius:12px;font-size:18px}
+@media(max-width:820px){.detail-panel{padding-top:62px}.panel-back{left:16px;top:14px}.panel-close{right:16px;top:14px}}
