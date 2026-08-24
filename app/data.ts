@@ -37,13 +37,13 @@ export const categories: KnowledgeNode[] = [
     g('brand-language','Język marki',[
       n(4,'first-voice','Named Concepts','Nadawaj własnym ideom krótkie nazwy, aby można było je zapamiętać i przekazywać dalej.',[
         'First Voice: najpierw użyj języka, potem go udoskonalaj.','Z czasem nazywaj metody słuchania, natural English, poprawiania błędów, rozmowy i contextual translation.'
-      ],{example:'First Voice — użyj głosu od pierwszego dnia.',related:['core-belief','worldbuilding']}),
+      ],{example:'First Voice — użyj głosu od pierwszego dnia.',related:['core-belief','worldbuilding-framework']}),
       n(4,'redefine-terms','Redefine Terms','Popularne słowa bywają puste — nadaj im własne, precyzyjne znaczenie.',[
         'Fluency nie musi znaczyć „bez błędów”.','Fluency może oznaczać skuteczne przekazywanie myśli bez ciągłego zatrzymywania komunikacji.'
-      ],{related:['worldbuilding']})
+      ],{related:['worldbuilding-framework']})
     ]),
     g('worldbuilding','World Building',[
-      n(5,'worldbuilding','7 elementów świata marki','Marka jest spójnym światem idei, ludzi, miejsc, historii i wartości — nie tylko serią lekcji.',[],{kind:'framework',steps:['Named concepts','Redefined terms','Weaknesses','Characters & Setting','Interests & Values','Lore & Legends','Common Enemies'],related:['first-voice','authenticity']}),
+      n(5,'worldbuilding-framework','7 elementów świata marki','Marka jest spójnym światem idei, ludzi, miejsc, historii i wartości — nie tylko serią lekcji.',[],{kind:'framework',steps:['Named concepts','Redefined terms','Weaknesses','Characters & Setting','Interests & Values','Lore & Legends','Common Enemies'],related:['first-voice','authenticity']}),
       n(5,'weaknesses','Weaknesses','Pokazuj rozwój i rozróżniaj trzy typy słabości.',[
         'Flaw: coś możliwego do poprawienia.','Limitation: coś, czego nie musisz zmieniać, ale możesz się dostosować.','Cost: cena świadomie podjętej decyzji.'
       ]),
@@ -130,7 +130,7 @@ export const categories: KnowledgeNode[] = [
       n(85,'app-core-loop','App Core Loop','Rdzeń aplikacji odtwarza naturalną pętlę uczenia się przez komunikację.',[],{kind:'framework',steps:['Hear','Understand','Respond','Speak','Feedback','Improve','Speak again'],related:['core-belief','english-content-format']}),
       n(86,'ai-human','AI + Human','Automatyzuj proste elementy, a złożone kieruj do human review. Zwiększaj automatyzację dopiero, gdy jakość na to pozwala.',[],{related:['app-core-loop','privacy']})
     ]),
-    g('business-economics','Ekonomia i bezpieczeństwo',[
+    g('business-economics-group','Ekonomia i bezpieczeństwo',[
       n(91,'business-economics','Business Economics','Content team powinien z czasem generować customers, brand value, product adoption i revenue — bez wciskania sprzedaży do każdego filmu.',[],{related:['ads-balance','data-system']}),
       n(92,'ads-balance','Ads Balance','Gdy rośnie liczba materiałów sprzedażowych, zwiększ również ilość czystej wartości. Publiczność nie powinna czuć, że wszystko stało się reklamą.',[],{related:['business-economics','free-value']}),
       n(95,'investing-security','Investing & Personal Security','Firma nie może być jedynym filarem bezpieczeństwa. Dbaj o długoterminowe inwestycje, dywersyfikację, cash reserve i ubezpieczenie.'),
@@ -157,7 +157,7 @@ export const categories: KnowledgeNode[] = [
 
   { id:'networking', title:'Networking & Influence', icon:'🤝', children:[
     g('networking-practice','Networking',[
-      n(27,'networking','Networking — Just Start','Nie potrzebujesz perfekcyjnego eventu. Możesz zamówić herbatę i zacząć rozmowę.',[
+      n(27,'networking-just-start','Networking — Just Start','Nie potrzebujesz perfekcyjnego eventu. Możesz zamówić herbatę i zacząć rozmowę.',[
         'Druga osoba wie coś, czego Ty nie wiesz.','Przeżyła coś, czego Ty nie przeżyłeś.','Może znać osobę, którą powinieneś znać.'
       ],{principle:'Be curious before being impressive'}),
       n(28,'influence-fundament','Influence — Fundament','Nie zaczynaj od pytania „jak przekonać?”. Zacznij od „dlaczego ta osoba tak myśli?”.',[
@@ -226,9 +226,9 @@ export const categories: KnowledgeNode[] = [
 
   { id:'confidence', title:'Confidence & Personal Development', icon:'💪', children:[
     g('confidence-system','System pewności siebie',[
-      n(40,'confidence','Confidence','Pewność siebie jest wynikiem działania i dowodów, a nie warunkiem rozpoczęcia.',[],{kind:'framework',steps:['Plan','Action','Data','Proof','Confidence'],principle:'Confidence is output, not input',related:['small-exposure','tolerate-emotion']}),
-      n(41,'small-exposure','Small Exposure','Stopniuj ekspozycję zamiast czekać, aż strach zniknie.',[],{kind:'roadmap',steps:['60 sekund','5 minut','Część meetingu','Cały meeting','Prezentacja','Większa publiczność','Scena'],related:['confidence']}),
-      n(42,'tolerate-emotion','Tolerate Emotion','Celem nie jest przestać czuć stres. Celem jest czuć stres i nadal wykonać zadanie.',[],{principle:'Feel it — and act anyway',related:['confidence']})
+      n(40,'confidence-output','Confidence','Pewność siebie jest wynikiem działania i dowodów, a nie warunkiem rozpoczęcia.',[],{kind:'framework',steps:['Plan','Action','Data','Proof','Confidence'],principle:'Confidence is output, not input',related:['small-exposure','tolerate-emotion']}),
+      n(41,'small-exposure','Small Exposure','Stopniuj ekspozycję zamiast czekać, aż strach zniknie.',[],{kind:'roadmap',steps:['60 sekund','5 minut','Część meetingu','Cały meeting','Prezentacja','Większa publiczność','Scena'],related:['confidence-output']}),
+      n(42,'tolerate-emotion','Tolerate Emotion','Celem nie jest przestać czuć stres. Celem jest czuć stres i nadal wykonać zadanie.',[],{principle:'Feel it — and act anyway',related:['confidence-output']})
     ])
   ]},
 
