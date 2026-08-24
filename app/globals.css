@@ -23,6 +23,10 @@ body{margin:0;background:var(--bg)}
 
 @media(max-width:820px){.topbar{height:68px}.workspace,.workspace.with-details{height:calc(100vh - 68px)}.brand-copy h1{font-size:16px}.language-toggle button{width:30px}.mobile-browser{inset:44px 0 0;padding:18px}.mobile-cards{gap:11px}.mobile-cards>button{border-radius:16px;padding:14px;background:linear-gradient(110deg,color-mix(in srgb,#f7b8a2 8%,var(--panel)),var(--panel) 50%,color-mix(in srgb,#a5d3c3 9%,var(--panel)))}.mobile-cards>button span b{font-size:13px}.mobile-cards>button span small{font-size:10px}.detail-panel{top:108px;border-radius:22px}.collection-view{inset:44px 0 0}.top-actions>button:first-child{display:none}.top-actions{gap:5px}}
 
+/* Keep every main branch the same generous width, including the longest EN label. */
+.category-map-node{width:220px}
+.category-map-node>span{text-wrap:balance}
+
 /* Scroll-first map navigation: branches stay beside the node that opened them. */
 .map-viewport{overflow:auto!important;cursor:default!important;touch-action:auto!important;scroll-behavior:smooth;scrollbar-gutter:stable both-edges}
 .map-viewport:active{cursor:default!important}
